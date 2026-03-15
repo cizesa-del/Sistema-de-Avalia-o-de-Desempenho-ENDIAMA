@@ -50,7 +50,7 @@ export default function ColaboradoresPage() {
 
   return (
     <div className="animate-fade-in">
-      <Header title="Gestão de Colaboradores" subtitle="Gerir todos os colaboradores da ENDIAMA" />
+      <Header title="Gestão de Colaboradores" subtitle="Gerir todos os colaboradores da organização" />
 
       <div className="p-6 space-y-6">
         {/* Stats */}

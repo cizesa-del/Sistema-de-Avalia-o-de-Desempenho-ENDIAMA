@@ -1,74 +1,58 @@
-import React from 'react'
+import Image from 'next/image'
 
 interface ENDIAMALogoProps {
+  /** Controls rendered height. Width is always auto to preserve aspect ratio. */
   size?: 'sm' | 'md' | 'lg'
+  /** 'full' shows the complete logo; 'icon' shows only the circular symbol. */
   variant?: 'full' | 'icon'
 }
 
+const heightMap = {
+  sm: 40,   // Sidebar
+  md: 52,   // Default / Header
+  lg: 72,   // Login page
+}
+
+/**
+ * Official ENDIAMA institutional logo.
+ * Uses the vector SVG placed in /public/logo-endiama.svg.
+ * The logo is white-on-transparent when displayed on the green sidebar background.
+ * On white backgrounds (login card) apply the `invert` filter via CSS.
+ */
 export default function ENDIAMALogo({ size = 'md', variant = 'full' }: ENDIAMALogoProps) {
-  const sizes = {
-    sm: { icon: 32, text: 'text-sm', sub: 'text-xs' },
-    md: { icon: 44, text: 'text-xl', sub: 'text-xs' },
-    lg: { icon: 64, text: 'text-3xl', sub: 'text-sm' },
+  const h = heightMap[size]
+
+  if (variant === 'icon') {
+    /* Show only the symbol SVG inline so it renders at any size without cropping */
+    return (
+      <svg
+        viewBox="0 0 80 66"
+        width={h}
+        height={h}
+        xmlns="http://www.w3.org/2000/svg"
+        aria-label="ENDIAMA"
+      >
+        <g transform="translate(40, 33)">
+          <ellipse cx="0" cy="0" rx="36" ry="30"
+            fill="none" stroke="white" strokeWidth="6"
+            strokeLinecap="round" strokeLinejoin="round"/>
+          <line x1="-36" y1="0" x2="36" y2="0"
+            stroke="white" strokeWidth="6" strokeLinecap="round"/>
+          <line x1="0" y1="-30" x2="0" y2="30"
+            stroke="white" strokeWidth="6" strokeLinecap="round"/>
+        </g>
+      </svg>
+    )
   }
-  const s = sizes[size]
 
   return (
-    <div className="flex items-center gap-3">
-      {/* Diamond icon representing ENDIAMA */}
-      <svg
-        width={s.icon}
-        height={s.icon}
-        viewBox="0 0 64 64"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        {/* Diamond shape */}
-        <polygon
-          points="32,4 58,22 32,60 6,22"
-          fill="#0B7A4B"
-          stroke="#085c38"
-          strokeWidth="1.5"
-        />
-        <polygon
-          points="32,4 58,22 32,28"
-          fill="#0d9b5e"
-        />
-        <polygon
-          points="6,22 32,28 32,60"
-          fill="#085c38"
-        />
-        <polygon
-          points="32,28 58,22 32,60"
-          fill="#0B7A4B"
-          opacity="0.85"
-        />
-        {/* Shine effect */}
-        <polygon
-          points="32,4 45,22 32,28 19,22"
-          fill="white"
-          opacity="0.15"
-        />
-        {/* Inner diamond accent */}
-        <polygon
-          points="32,16 44,24 32,40 20,24"
-          fill="none"
-          stroke="#C8973A"
-          strokeWidth="1"
-          opacity="0.7"
-        />
-      </svg>
-
-      {variant === 'full' && (
-        <div className="flex flex-col leading-tight">
-          <span className={`font-bold text-white tracking-wider ${s.text}`}>
-            ENDIAMA
-          </span>
-          <span className={`text-green-200 font-medium tracking-wide uppercase ${s.sub}`}>
-            Empresa Nacional de Diamantes
-          </span>
-        </div>
-      )}
-    </div>
+    <Image
+      src="/logo-endiama.svg"
+      alt="ENDIAMA – Empresa Nacional de Diamantes de Angola E.P."
+      width={Math.round(h * 2)}   /* aspect ratio ~2:1 */
+      height={h}
+      priority
+      style={{ height: h, width: 'auto', filter: 'brightness(0) invert(1)' }}
+    />
   )
 }

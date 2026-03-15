@@ -64,16 +64,20 @@ export default function Sidebar() {
       style={{ background: 'linear-gradient(180deg, #0B7A4B 0%, #085c38 100%)' }}
     >
       {/* Logo area */}
-      <div className="flex items-center justify-between p-4 border-b border-green-700 min-h-[72px]">
-        {!collapsed && <ENDIAMALogo size="sm" />}
+      <div className="flex items-center justify-between px-4 py-3 border-b border-green-700 min-h-[72px]">
+        {!collapsed && (
+          <div className="flex-1 flex items-center">
+            <ENDIAMALogo size="sm" />
+          </div>
+        )}
         {collapsed && (
-          <div className="mx-auto">
+          <div className="flex-1 flex justify-center">
             <ENDIAMALogo size="sm" variant="icon" />
           </div>
         )}
         <button
           onClick={() => setCollapsed(!collapsed)}
-          className="p-1.5 rounded-lg text-green-200 hover:bg-green-700 transition-colors ml-auto"
+          className="p-1.5 rounded-lg text-green-200 hover:bg-green-700 transition-colors shrink-0"
         >
           {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
         </button>

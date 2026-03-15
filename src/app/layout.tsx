@@ -3,10 +3,11 @@ import './globals.css'
 import { AuthProvider } from '@/contexts/AuthContext'
 
 export const metadata: Metadata = {
-  title: 'ENDIAMA – Sistema de Avaliação de Desempenho 360°',
-  description: 'Sistema de Avaliação de Desempenho 360° da Empresa Nacional de Diamantes de Angola – ENDIAMA E.P.',
+  title: 'Sistema de Avaliação de Desempenho 360° | ENDIAMA E.P.',
+  description: 'Sistema de Avaliação de Desempenho 360° – ENDIAMA, Empresa Nacional de Diamantes de Angola E.P.',
   icons: {
-    icon: '/favicon.ico',
+    icon: '/logo-endiama.svg',
+    shortcut: '/logo-endiama.svg',
   },
 }
 

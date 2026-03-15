@@ -61,7 +61,10 @@ export default function LoginPage() {
     <div className="min-h-screen flex" style={{ background: 'linear-gradient(135deg, #0B7A4B 0%, #085c38 60%, #04391f 100%)' }}>
       {/* Left panel */}
       <div className="hidden lg:flex flex-col justify-between w-1/2 p-12 text-white">
-        <ENDIAMALogo size="lg" />
+        {/* Official logo – white version on green background */}
+        <div>
+          <ENDIAMALogo size="lg" />
+        </div>
 
         <div>
           <h2 className="text-4xl font-bold mb-4 leading-tight">
@@ -69,7 +72,7 @@ export default function LoginPage() {
             <span className="text-yellow-300">Desempenho 360°</span>
           </h2>
           <p className="text-green-200 text-lg mb-8 leading-relaxed">
-            Plataforma corporativa para gestão, análise e desenvolvimento do capital humano da ENDIAMA E.P.
+            Plataforma corporativa para gestão, análise e desenvolvimento do capital humano.
           </p>
 
           <div className="grid grid-cols-1 gap-4">
@@ -92,7 +95,7 @@ export default function LoginPage() {
         </div>
 
         <p className="text-green-300 text-sm">
-          © 2025 ENDIAMA E.P. – Empresa Nacional de Diamantes de Angola. Todos os direitos reservados.
+          © 2025 ENDIAMA E.P. Todos os direitos reservados.
         </p>
       </div>
 
@@ -100,10 +103,13 @@ export default function LoginPage() {
       <div className="flex-1 flex items-center justify-center p-6 lg:p-12">
         <div className="w-full max-w-md">
           <div className="bg-white rounded-3xl shadow-2xl p-8">
-            {/* Mobile logo */}
+            {/* Mobile logo – white logo on green pill */}
             <div className="flex justify-center mb-6 lg:hidden">
-              <div style={{ background: 'linear-gradient(135deg, #0B7A4B, #085c38)' }} className="p-4 rounded-2xl">
-                <ENDIAMALogo size="sm" />
+              <div
+                style={{ background: 'linear-gradient(135deg, #0B7A4B, #085c38)' }}
+                className="px-6 py-4 rounded-2xl"
+              >
+                <ENDIAMALogo size="md" />
               </div>
             </div>
 

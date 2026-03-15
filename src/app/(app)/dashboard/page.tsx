@@ -86,7 +86,7 @@ export default function DashboardPage() {
               Bem-vindo, {user?.name.split(' ')[0]} {user?.name.split(' ')[1]}! 👋
             </h2>
             <p className="text-green-200 text-sm">
-              Acompanhe o desempenho dos colaboradores da ENDIAMA em tempo real.
+              Acompanhe o desempenho dos colaboradores da organização em tempo real.
             </p>
             {activeCycle && (
               <div className="mt-4 flex items-center gap-4">
